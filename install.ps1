@@ -4,7 +4,7 @@
   Windows 开发环境一键安装脚本
   适用于：全新 Windows 10/11 Pro，无任何开发工具
 .DESCRIPTION
-  安装顺序：Scoop → Git → MSYS2 → 现代 CLI 工具 → Miniconda → dotfiles
+  安装顺序：Scoop → Git → MSYS2 → 现代 CLI 工具 → Miniconda → dotfiles → 字体 → Windows Terminal
   全程无需管理员权限（Scoop 用户级安装）
 #>
 
@@ -172,7 +172,48 @@ Step "创建项目目录"
 New-Item -Path $PROJECTS_DIR -ItemType Directory -Force | Out-Null
 Ok $PROJECTS_DIR
 
-# ── 第八步：配置 Claude Code（可选） ─────────────────
+# ── 第八步：安装字体 ──────────────────────────────────
+Step "安装 JetBrainsMono Nerd Font"
+
+$fontInstalled = (Get-ItemProperty "HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" -ErrorAction SilentlyContinue).PSObject.Properties.Name |
+    Where-Object { $_ -match "JetBrainsMono" }
+
+if ($fontInstalled) {
+    Ok "JetBrainsMono Nerd Font 已安装"
+} else {
+    Info "安装 JetBrainsMono-NF ..."
+    scoop install JetBrainsMono-NF
+    Ok "字体安装完成（需重启终端生效）"
+}
+
+# ── 第九步：部署 Windows Terminal 配置 ───────────────
+Step "部署 Windows Terminal 配置"
+
+$wtSettingsPath = "$env:LOCALAPPDATA\Microsoft\Windows Terminal\settings.json"
+$wtSettingsDir  = Split-Path $wtSettingsPath
+
+if (Test-Path "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe") {
+    $wtSettingsPath = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+    $wtSettingsDir  = Split-Path $wtSettingsPath
+}
+
+if (-not (Test-Path $wtSettingsDir)) {
+    Warn "Windows Terminal 未安装，跳过（可从 Microsoft Store 安装后手动复制 windows-terminal/settings.json）"
+} else {
+    # 备份已有配置
+    if (Test-Path $wtSettingsPath) {
+        Copy-Item $wtSettingsPath "$wtSettingsPath.bak" -Force
+        Info "已备份原配置到 settings.json.bak"
+    }
+    # 替换路径占位符
+    $wtContent = Get-Content "$SCRIPT_DIR\windows-terminal\settings.json" -Raw
+    $wtContent = $wtContent -replace "__SCOOP_DIR__", ($SCOOP_DIR -replace "\\", "/")
+    New-Item -Path $wtSettingsDir -ItemType Directory -Force | Out-Null
+    [IO.File]::WriteAllText($wtSettingsPath, $wtContent)
+    Ok "Windows Terminal settings.json"
+}
+
+# ── 第十步：配置 Claude Code（可选） ─────────────────
 Step "配置 Claude Code（如已安装）"
 
 $claudeDir = "$HOME_DIR\.claude"
@@ -190,7 +231,7 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     Warn "Claude Code 未安装，跳过（安装后手动复制 claude/ 目录到 ~/.claude/）"
 }
 
-# ── 第九步：在 MSYS2 内安装 Zsh + Oh My Zsh ──────────
+# ── 第十一步：在 MSYS2 内安装 Zsh + Oh My Zsh ────────
 Step "在 MSYS2 内安装 Zsh + Oh My Zsh"
 
 $msys2Root = scoop prefix msys2

@@ -7,6 +7,7 @@
 | 功能 | 工具 |
 |------|------|
 | 包管理器 | Scoop |
+| 终端模拟器 | Windows Terminal（Dracula 主题 + JetBrainsMono 字体）|
 | 终端 Shell | MSYS2 UCRT64 + Zsh + Oh My Zsh |
 | Python | Miniconda |
 | Node / Java | vmr（多版本管理）|
@@ -187,21 +188,24 @@ proxy_off  # 关闭代理
 
 ```
 win-dev-setup/
-├── README.md             ← 你正在看的这个
-├── install.ps1           ← 一键安装脚本
+├── README.md                  ← 你正在看的这个
+├── install.ps1                ← 一键安装脚本
 ├── dotfiles/
-│   ├── .zshrc            ← Zsh 主配置
-│   ├── .ai-cli-env       ← 共享环境变量（bash/zsh/AI 通用）
-│   ├── .gitconfig        ← Git 配置模板
-│   ├── .ripgreprc        ← ripgrep 默认参数
-│   └── ubash.ps1         ← MSYS2 启动脚本
+│   ├── .zshrc                 ← Zsh 主配置
+│   ├── .ai-cli-env            ← 共享环境变量（bash/zsh/AI 通用）
+│   ├── .gitconfig             ← Git 配置模板
+│   ├── .ripgreprc             ← ripgrep 默认参数
+│   └── ubash.ps1              ← MSYS2 启动脚本
+├── windows-terminal/
+│   └── settings.json          ← Windows Terminal 配置（Dracula + JetBrainsMono）
 ├── claude/
-│   ├── settings.json     ← Claude Code 配置
-│   └── myrule.md         ← AI 工具链规则
+│   ├── settings.json          ← Claude Code 配置
+│   └── myrule.md              ← AI 工具链规则
 └── docs/
-    ├── 01-tools.md       ← 工具详细说明
-    ├── 02-proxy.md       ← 代理配置指南
-    └── 03-troubleshoot.md← 常见问题排查
+    ├── 01-tools.md            ← 工具详细说明
+    ├── 02-proxy.md            ← 代理配置指南
+    ├── 03-troubleshoot.md     ← 常见问题排查
+    └── 04-windows-terminal.md ← Windows Terminal 配置说明
 ```
 
 ---

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://aka.ms/terminal-profiles-schema-preview",
+
+  // ── 全局行为 ────────────────────────────────────────────
+  "defaultProfile": "{17da3cac-b318-431e-8a3e-7fcdefe6d114}",
+  "copyOnSelect": false,
+  "copyFormatting": "none",
+  "useAcrylicInTabRow": true,
+  "theme": "dark",
+  "newTabMenu": [{ "type": "remainingProfiles" }],
+
+  // ── 快捷键 ──────────────────────────────────────────────
+  "keybindings": [
+    { "id": "Terminal.CopyToClipboard",    "keys": "ctrl+c" },
+    { "id": "Terminal.PasteFromClipboard", "keys": "ctrl+v" },
+    { "id": "Terminal.DuplicatePaneAuto",  "keys": "alt+shift+d" },
+    { "id": "Terminal.SplitPaneAuto",      "keys": "alt+shift+minus" },
+    { "id": "Terminal.NewTab",             "keys": "ctrl+t" },
+    { "id": "Terminal.CloseTab",           "keys": "ctrl+w" },
+    { "id": "Terminal.NextTab",            "keys": "ctrl+tab" },
+    { "id": "Terminal.PrevTab",            "keys": "ctrl+shift+tab" }
+  ],
+
+  // ── Profile 默认值（所有 profile 继承）──────────────────
+  "profiles": {
+    "defaults": {
+      "font": {
+        "face": "JetBrainsMono Nerd Font",
+        "size": 14
+      },
+      "colorScheme": "Dracula",
+      "opacity": 95,
+      "useAcrylic": true,
+      "padding": "8, 8, 8, 8",
+      "scrollbarState": "hidden",
+      "cursorShape": "bar",
+      "antialiasingMode": "cleartype",
+      "historySize": 10000,
+      "snapOnInput": true,
+      "closeOnExit": "automatic"
+    },
+
+    "list": [
+      // ── 主力：UCRT64 Zsh ─────────────────────────────────
+      {
+        "guid": "{17da3cac-b318-431e-8a3e-7fcdefe6d114}",
+        "name": "UCRT64 Zsh",
+        "commandline": "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File __SCOOP_DIR__/shims/ubash.ps1",
+        "icon": "__SCOOP_DIR__/apps/msys2/current/ucrt64.ico",
+        "tabColor": "#6272A4",
+        "startingDirectory": "%USERPROFILE%"
+      },
+
+      // ── PowerShell 7 ─────────────────────────────────────
+      {
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "name": "PowerShell 7",
+        "commandline": "__SCOOP_DIR__/apps/pwsh/current/pwsh.exe",
+        "icon": "ms-appx:///ProfileIcons/{574e775e-4f2a-5b96-ac1e-a2962a402336}.scale-100.png",
+        "tabColor": "#012456",
+        "startingDirectory": "%USERPROFILE%"
+      },
+
+      // ── 命令提示符（保留兜底，通常用不到）─────────────────
+      {
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "name": "CMD",
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "hidden": true
+      }
+    ]
+  },
+
+  // ── 颜色主题：Dracula ────────────────────────────────────
+  "schemes": [
+    {
+      "name": "Dracula",
+      "background": "#282A36",
+      "foreground": "#F8F8F2",
+      "black": "#21222C",
+      "red": "#FF5555",
+      "green": "#50FA7B",
+      "yellow": "#F1FA8C",
+      "blue": "#BD93F9",
+      "purple": "#FF79C6",
+      "cyan": "#8BE9FD",
+      "white": "#F8F8F2",
+      "brightBlack": "#6272A4",
+      "brightRed": "#FF6E6E",
+      "brightGreen": "#69FF94",
+      "brightYellow": "#FFFFA5",
+      "brightBlue": "#D6ACFF",
+      "brightPurple": "#FF92DF",
+      "brightCyan": "#A4FFFF",
+      "brightWhite": "#FFFFFF",
+      "cursorColor": "#F8F8F2",
+      "selectionBackground": "#44475A"
+    }
+  ],
+
+  "themes": [],
+  "actions": []
+}
