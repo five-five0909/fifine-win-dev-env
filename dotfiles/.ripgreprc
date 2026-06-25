@@ -1,0 +1,9 @@
+# ripgrep 默认配置
+# 文档：https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
+
+# 大小写：有大写字母时区分，全小写时忽略
+--smart-case
+
+# 默认搜索隐藏文件（但排除 .git）
+--hidden
+--glob=!.git

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium",
+    "DISABLE_AUTOUPDATER": "1",
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "outputStyle": "engineer-professional",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "MultiEdit",
+      "NotebookRead",
+      "NotebookEdit",
+      "Glob",
+      "Grep",
+      "LS",
+      "TodoWrite",
+      "WebFetch",
+      "WebSearch",
+      "Bash",
+      "Bash(*)"
+    ],
+    "ask": [],
+    "defaultMode": "bypassPermissions",
+    "deny": []
+  },
+  "skipDangerousModePermissionPrompt": true
+}

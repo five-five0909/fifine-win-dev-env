@@ -1,0 +1,63 @@
+# ============================================================
+# 共享环境 | bash / zsh / AI CLI 全部 source 这一份
+# install.ps1 会把 __CONDA_ROOT__ / __SCOOP_DIR__ 替换成实际路径
+# ============================================================
+
+# 编码
+export LANG=zh_CN.UTF-8
+export LC_ALL=zh_CN.UTF-8
+
+# 编辑器（已安装 VS Code 则保留，否则改成 vim）
+export EDITOR=code
+export VISUAL=code
+
+# Git
+export GIT_OPTIONAL_LOCKS=0
+
+# 避免重复追加 PATH
+path_prepend() {
+  case ":$PATH:" in
+    *":$1:"*) ;;
+    *) PATH="$1:$PATH" ;;
+  esac
+}
+
+# 确保 Scoop shims 优先级最高
+if [ -n "$SCOOP" ]; then
+    path_prepend "$(cygpath "$SCOOP/shims")"
+else
+    path_prepend "__SCOOP_DIR__/shims"
+fi
+
+# 代理（v2rayN / Clash 端口 7897，不用代理则删掉整块）
+proxy_on() {
+    export http_proxy="http://127.0.0.1:7897"
+    export https_proxy="http://127.0.0.1:7897"
+    export all_proxy="socks5://127.0.0.1:7897"
+    export no_proxy="localhost,127.0.0.1,::1"
+    echo "🌐 代理已开启 (127.0.0.1:7897)"
+}
+
+proxy_off() {
+    unset http_proxy https_proxy all_proxy no_proxy
+    echo "🔒 代理已关闭"
+}
+
+# Conda / Miniconda
+CONDA_ROOT="__CONDA_ROOT__"
+if [ -f "$CONDA_ROOT/etc/profile.d/conda.sh" ]; then
+    . "$CONDA_ROOT/etc/profile.d/conda.sh"
+fi
+
+# PATH 去重（消除 MSYS2 inherit 模式产生的重复条目）
+if [ -n "$PATH" ]; then
+    PATH=$(printf '%s' "$PATH" | awk -v RS=: -v ORS=: '!seen[$0]++' | sed 's/:$//')
+    export PATH
+fi
+
+# 路径转换工具函数
+win2unix() { echo "$1" | sed -e 's|\\|/|g' -e 's|^\([A-Za-z]\):|/\L\1|'; }
+unix2win() { echo "$1" | sed -e 's|^/\([a-z]\)/|\U\1:\\|' -e 's|/|\\|g'; }
+
+# 临时禁用 MSYS2 路径转换（传 Windows 原始路径给某些工具时用）
+nopath() { MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*" "$@"; }

@@ -1,0 +1,33 @@
+# ── 个人信息（必填，install.ps1 不会自动填写）────────
+[user]
+	name  = 你的名字
+	email = 你的邮箱@example.com
+
+# ── 核心配置 ─────────────────────────────────────────
+[core]
+	pager     = delta
+	quotepath = false
+
+[interactive]
+	diffFilter = delta --color-only
+
+# ── delta diff 美化 ───────────────────────────────────
+[delta]
+	navigate     = true
+	line-numbers = true
+	side-by-side = true
+
+[merge]
+	conflictstyle = zdiff3
+
+# ── 编码 ─────────────────────────────────────────────
+[i18n]
+	logOutputEncoding = utf-8
+	commitEncoding    = utf-8
+
+[gui]
+	encoding = utf-8
+
+# ── 凭证管理（Windows）────────────────────────────────
+[credential]
+	helper = manager
